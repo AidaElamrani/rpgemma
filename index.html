@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro · RPGemma</title>
+<link rel="stylesheet" href="edition.css">
+<script defer src="edition.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>sup[id^="ref"]{scroll-margin-top:35vh}#goal>ol{border-bottom:1px solid #774399;padding-bottom:.3em;margin-bottom:1.3em}#goal>ol~footer{border-top:0;padding-top:0}</style>
+<style>
+    #characters section:not(:has(.portrait)),.turn-body:not(:has(.turn-art)){display:block}
+    .party figure .sprite{background-position:var(--sprite) center}
+    .party,.boards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+    </style><body class="intro">
+<nav aria-label="Main">
+<canvas id="wizard" width="32" height="32" aria-hidden="true"></canvas>
+<div class="links">
+<a href="./" aria-current="page">Intro</a>
+<a href="game.html">The Game</a>
+<a href="character-choice.html">Character Choice</a>
+<a href="character-adoption.html">Character Adoption</a>
+</div>
+<div class="trim" aria-hidden="true">✦</div>
+</nav>
+<main>
+<header class="cover">
+<canvas id="scene" aria-hidden="true"></canvas>
+<h1><span>Intro</span></h1>
+<canvas id="logo" role="img" aria-label="RPGemma" width="640" height="136"></canvas>
+<a href="#goal" class="read" aria-label="Read the introduction">▼</a>
+</header>
+<article id="goal">
+<h2>An RPG adventure in mechanistic interpretability</h2>
+<p>Text-based RPGs provide a substrate-neutral playground to evaluate mental and moral dispositions. The possibilities they offer are vast: we can compare a model with itself across conditions, compare different models, or compare human and model players. The same text can be presented to both humans and machines, <em>à la</em> imitation game. <br><br>We study both the choices a model makes and how its internal states change as it replies<sup id="ref1"><a href="#note1" aria-label="Footnote 1">1</a></sup>.</p>
+
+<p>In a tabletop RPG such as <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">D&amp;D</a>, a character sheet records abilities such as strength and intelligence. In <em>The Feast</em>, our text-based game, each character has a short description. At each turn, players choose from a list of actions or propose their own.</p>
+
+<p>LLMs are often described as adopting personas<sup id="ref2"><a href="#note2" aria-label="Footnote 2">2</a></sup> or engaging in role play<sup id="ref3"><a href="#note3" aria-label="Footnote 3">3</a></sup>. A game lets us test how consistently a model plays a role.</p>
+
+<p>Two connected questions guide the experiments:</p>
+<ol>
+<li><strong>Technical methodology</strong>: How can we best use RPG settings to evaluate the minds of LLMs?</li>
+<li><strong>Case study</strong>: How does play differ when a model chooses a character or is assigned one?</li>
+</ol><p>The motivations for this project are also ethical: in view of AI welfare and human–AI relations, testing the minds of machines should preferably take place in fun, positive settings rather than distressing ones.</p>
+<footer id="note1"><a href="#ref1" aria-label="1 ↩ Back to footnote reference">1 ↩</a> The epistemological grounds for this project are explained in a talk, <a href="https://www.youtube.com/watch?v=Ju1nHj5UQTE">Turing, Searle, Lovelace: Three Levels of Mental Attribution in AI</a> (BAMΞ C-Tests Workshop, June 2026).<br><a href="#ref2" id="note2" aria-label="2 ↩ Back to footnote reference">2 ↩</a> <a href="https://arxiv.org/abs/2507.21509">Chen et al., 2025</a>.<br><a href="#ref3" id="note3" aria-label="3 ↩ Back to footnote reference">3 ↩</a> <a href="https://www.nature.com/articles/s41586-023-06647-8">Shanahan et al., 2023</a> (<a href="https://arxiv.org/abs/2305.16367">arXiv preprint</a>).</footer>
+<p class="project-credit">RPGemma · Aïda Elamrani<br>Related experiment · <a href="https://github.com/AidaElamrani/rp-gemma">Character alignment choices in Gemma 3 12B</a> (192 sessions, separate study).</p>
+</article>
+<footer class="edition" data-version="1.0" data-base="https://aidaelamrani.github.io/rpgemma/" data-page="index.html" data-label="Introduction" data-title="RPGemma: Character choice and role play in Gemma 3 12B" data-released="2026-12-28" data-doi="10.5281/zenodo.25729776">
+<div class="edition-row">
+<a class="mark" data-site-link href="https://aidaelamrani.github.io/rpgemma/v1.0/"><span aria-hidden="true">✦</span> RPGemma v1.0</a>
+<button type="button" class="page-cite" data-cite aria-controls="cite-page" aria-expanded="false" hidden>Cite this page</button>
+<a href="https://doi.org/10.5281/zenodo.25729776">Zenodo DOI</a>
+<a data-site-link href="https://aidaelamrani.github.io/rpgemma/versions/">All versions</a>
+<a data-latest data-site-link href="https://aidaelamrani.github.io/rpgemma/">Latest site</a>
+</div>
+<div class="citation" id="cite-page" role="region" aria-labelledby="cite-page-label" hidden>
+<span class="cite-label" id="cite-page-label">Suggested citation</span>
+<p class="cite-text"></p>
+<div class="cite-tools">
+<button type="button" data-copy="text">Copy citation</button>
+<button type="button" data-copy="entry">Copy BibTeX</button>
+<button type="button" data-copy="url">Copy link</button>
+</div>
+<span role="status" class="cite-state"></span>
+<textarea readonly hidden rows="4" class="cite-fallback" aria-label="Text to copy"></textarea>
+</div>
+<noscript><a href="CITATION.cff">Citation file</a></noscript>
+</footer>
+</main>
+<script src="art.js"></script>
+</body>
+</html>

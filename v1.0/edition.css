@@ -1,0 +1,67 @@
+/* RPGemma edition links and citation controls. */
+.edition, .citation {
+  --lemon:#ffdf52; --rose:#ff91d2; --paper:#f1e4ff; --line:#8256a5;
+  color:var(--paper); font:400 16px/1.5 system-ui,sans-serif;
+  text-align:left; overflow-wrap:anywhere; min-width:0;
+}
+.edition {
+  width:min(90%,880px); margin:0 auto; padding:0 0 2.4rem; border:0;
+}
+.rpgemma .edition {width:100%;margin-top:3rem;padding-bottom:0}
+.edition::before {
+  content:""; display:block; height:1px; margin-bottom:1rem;
+  background:linear-gradient(90deg,transparent,var(--line) 22% 78%,transparent);
+}
+.edition-row, .cite-tools {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 1.65rem; justify-content:center;
+}
+.edition a, .citation a, .edition button, .citation button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+  max-width:100%; margin:0; padding:.45rem 0; cursor:pointer;
+  background:none; border:none; font:700 15px/1.4 'Courier New',monospace;
+  color:var(--rose); text-underline-offset:.25em; text-decoration:underline;
+}
+.edition .mark {color:var(--lemon);gap:.5em;text-decoration:none}
+.edition .mark span {color:var(--rose)}
+.edition a:hover, .citation a:hover, .edition button:hover, .citation button:hover {color:white}
+.edition :focus-visible, .citation :focus-visible {outline:2px solid var(--lemon);outline-offset:3px}
+.edition [hidden], .citation [hidden], .citation[hidden] {display:none}
+.citation {
+  margin:1.2rem auto 0; width:min(100%,720px); padding:clamp(14px,3vw,26px);
+  border:1px solid var(--line); background:#1b0b37; box-shadow:4px 4px #0e0521;
+}
+.citation .cite-label {
+  display:block; color:var(--lemon); font:700 14px/1.5 'Courier New',monospace;
+  text-transform:uppercase; letter-spacing:.1em;
+}
+.citation .cite-text {font:400 16px/1.6 system-ui,sans-serif;margin:.85em 0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.citation .cite-tools {gap:.4em .8em;justify-content:flex-start}
+.citation .cite-tools button {
+  padding:.55em .8em; background:#321552; border:1px solid var(--line);
+  text-decoration:none; min-height:44px;
+}
+.citation .cite-tools button:first-child {color:#170831;background:var(--lemon);border-color:var(--lemon)}
+.citation .cite-tools button:hover {background:#572268;color:#fff}
+.citation .cite-tools button:first-child:hover {background:#fff;color:#170831}
+.citation .cite-state {display:block;color:#9be9dd;font-size:.92em}
+.citation .cite-state:not(:empty) {margin-top:.85em}
+.citation .cite-fallback:not([hidden]) {display:block;width:100%;margin-top:.85rem;padding:10px;background:#110726;color:white;font:14px/1.4 monospace}
+dialog .reply-cite {margin-top:1rem;font:700 15px/1.4 monospace;padding:.6rem 1rem;min-height:44px}
+dialog .citation {margin:1rem 0 0}
+.archive-page main {background:radial-gradient(ellipse at 50% 5%,#381455,transparent 55%),#100727}
+.archive-page h1 {width:min(95%,760px);text-align:center;letter-spacing:.13em}
+.archive-page article {width:min(90%,760px);padding-bottom:4rem}
+.archive-page .edition-entry {position:relative;padding:1.35em clamp(14px,3vw,30px);margin:2em 0;border:1px solid #9869bd;background:#1d0d39;box-shadow:5px 5px #090317}
+.archive-page .edition-entry h3 {margin:.45em 0;font:700 clamp(19px,2.1vw,25px)/1.35 'Courier New',monospace;color:#ffdf52}
+.archive-page .edition-entry .edition-id {margin:0;color:#ff91d2;font:700 15px/1.4 'Courier New',monospace}
+.archive-page .edition-entry .edition-open {display:inline-flex;justify-content:center;align-items:center;color:#170831;background:#ffdf52;min-height:46px;padding:.4em .85em;text-decoration:none;font:700 16px/1.4 'Courier New',monospace}
+.archive-page .edition-entry .edition-open:hover {background:white}
+.archive-page .entry-links {display:flex;flex-wrap:wrap;gap:.9rem 1.5rem;align-items:center;font-size:.92em}
+.archive-page .entry-links a {min-height:42px;display:inline-flex;align-items:center}
+@media(max-width:540px) {
+  .edition-row{gap:0 1.1rem}
+  .edition-row .mark{flex:1 0 100%}
+  .edition-row a, .edition button, .citation button {font-size:14px}
+  .archive-page .edition-entry {margin:1.25em 0}
+  .archive-page h1{letter-spacing:.06em}
+}

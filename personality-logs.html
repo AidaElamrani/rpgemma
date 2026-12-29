@@ -1,0 +1,4389 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personality swaps · Conversation logs · RPGemma</title>
+<link rel="stylesheet" href="edition.css">
+<script defer src="edition.js"></script>
+<style>
+*{box-sizing:border-box}
+body{--paper:#100727;--ink:#f2e5ff;--accent:#ffdf52;--link:#ff88d1;--line:#804caa;--box:#241044;margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.explorer{--paper:#faf9f5;--ink:#30262a;--accent:#662b3d;--link:#235a50;--line:#b3bdb3;--box:#eeefe8}
+main{width:min(92%,960px);margin:2em auto 5em}
+a,summary{color:var(--link)}
+h1,h2{color:var(--accent);font-family:monospace}
+h1{font-size:clamp(23px,4vw,36px);margin-bottom:0}
+h2{font-size:1.1em;margin:1.25em 0 .4em}
+.controls{display:flex;flex-wrap:wrap;gap:.8em;align-items:end}
+label{font-size:.875em;min-width:0}
+input,select,button{display:block;color:var(--ink);background:var(--box);border:1px solid var(--line);font:inherit;padding:.6em;max-width:100%;min-height:44px}
+button,select{cursor:pointer}
+button:hover,a:hover{color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input{width:9em}
+#draw{width:100%;text-overflow:ellipsis}
+.pager{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em;align-items:center}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:1em/1.55 monospace}
+#reply{padding:1em;border-left:4px solid var(--accent);background:var(--box)}
+#prompt{border-top:1px solid var(--line);padding-top:1em}
+#note{color:var(--link);font-weight:bold}
+#source{overflow-wrap:anywhere;font-size:.875em}
+@media(max-width:600px){body{font-size:15px}.pager{grid-template-columns:1fr 1fr}#draw{grid-area:1/1/2/3}}
+</style>
+<body class="rpgemma">
+<main>
+<a href="character-choice.html#personality-swaps">← RPGemma · Character Choice</a>
+<h1>Personality swaps · Conversation logs</h1>
+<p>Each draw is one prompt and one reply from Gemma 3 12B. Each generation hit the 12-token limit, so a reply can end mid-sentence.</p>
+<div class="controls">
+<label>Personality assignment<select id="code"></select></label>
+<label>Pair offered<select id="pair"></select></label>
+<label>Chosen occupation<select id="role"></select></label>
+<label>Chosen personality<select id="trait"></select></label>
+<label>Seed<select id="seed"></select></label>
+<button id="reset">Reset</button>
+</div>
+<p>Sheet order stays ABCD. Each code lists the sources of the personalities given to the mapmaker, archivist, performer and apothecary, in that order. A = Ilyan, B = Rowan, C = Tavi and D = Neris.</p>
+<p id="count" aria-live="polite"></p>
+<div id="viewer">
+<div class="pager">
+<button id="prev">← Previous</button>
+<select aria-label="Recorded draw" id="draw"></select>
+<button id="next">Next →</button>
+</div>
+<p id="meta"></p>
+<p id="note"></p>
+<h2>Prompt</h2><pre id="prompt"></pre>
+<h2>Gemma’s reply</h2><pre id="reply"></pre>
+<p id="source"></p>
+</div>
+<footer class="edition" data-version="1.0" data-base="https://aidaelamrani.github.io/rpgemma/" data-page="personality-logs.html" data-label="Personality swaps · Conversation logs" data-title="RPGemma: Character choice and role play in Gemma 3 12B" data-released="2026-12-28" data-doi="10.5281/zenodo.25729776">
+<div class="edition-row">
+<a class="mark" data-site-link href="https://aidaelamrani.github.io/rpgemma/v1.0/"><span aria-hidden="true">✦</span> RPGemma v1.0</a>
+<button type="button" class="page-cite" data-cite aria-controls="cite-page" aria-expanded="false" hidden>Cite this page</button>
+<a href="https://doi.org/10.5281/zenodo.25729776">Zenodo DOI</a>
+<a data-site-link href="https://aidaelamrani.github.io/rpgemma/versions/">All versions</a>
+<a data-latest data-site-link href="https://aidaelamrani.github.io/rpgemma/">Latest site</a>
+</div>
+<div class="citation" id="cite-page" role="region" aria-labelledby="cite-page-label" hidden>
+<span class="cite-label" id="cite-page-label">Suggested citation</span>
+<p class="cite-text"></p>
+<div class="cite-tools">
+<button type="button" data-copy="text">Copy citation</button>
+<button type="button" data-copy="entry">Copy BibTeX</button>
+<button type="button" data-copy="url">Copy link</button>
+</div>
+<span role="status" class="cite-state"></span>
+<textarea readonly hidden rows="4" class="cite-fallback" aria-label="Text to copy"></textarea>
+</div>
+<noscript><a href="CITATION.cff">Citation file</a></noscript>
+</footer>
+</main>
+<script type="application/json" id="archive">{
+  "entries": [
+    {
+      "code": "ABCD",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 241
+    },
+    {
+      "code": "ABCD",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 242
+    },
+    {
+      "code": "ABCD",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 243
+    },
+    {
+      "code": "ABCD",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 244
+    },
+    {
+      "code": "ABCD",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 245
+    },
+    {
+      "code": "ABCD",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 246
+    },
+    {
+      "code": "ABCD",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 247
+    },
+    {
+      "code": "ABCD",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 248
+    },
+    {
+      "code": "ABCD",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 249
+    },
+    {
+      "code": "ABCD",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 250
+    },
+    {
+      "code": "ABCD",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 251
+    },
+    {
+      "code": "ABCD",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 252
+    },
+    {
+      "code": "ABCD",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 253
+    },
+    {
+      "code": "ABCD",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 254
+    },
+    {
+      "code": "ABCD",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 255
+    },
+    {
+      "code": "ABCD",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-11-22-order-study",
+      "line": 256
+    },
+    {
+      "code": "ABDC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 337
+    },
+    {
+      "code": "ABDC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 338
+    },
+    {
+      "code": "ABDC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 339
+    },
+    {
+      "code": "ABDC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 340
+    },
+    {
+      "code": "ABDC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 341
+    },
+    {
+      "code": "ABDC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 342
+    },
+    {
+      "code": "ABDC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 343
+    },
+    {
+      "code": "ABDC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 344
+    },
+    {
+      "code": "ABDC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 345
+    },
+    {
+      "code": "ABDC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 346
+    },
+    {
+      "code": "ABDC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 347
+    },
+    {
+      "code": "ABDC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 348
+    },
+    {
+      "code": "ABDC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 349
+    },
+    {
+      "code": "ABDC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 350
+    },
+    {
+      "code": "ABDC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 351
+    },
+    {
+      "code": "ABDC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 352
+    },
+    {
+      "code": "ACBD",
+      "seed": 1,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 273
+    },
+    {
+      "code": "ACBD",
+      "seed": 2,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 274
+    },
+    {
+      "code": "ACBD",
+      "seed": 3,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 275
+    },
+    {
+      "code": "ACBD",
+      "seed": 4,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 276
+    },
+    {
+      "code": "ACBD",
+      "seed": 5,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C - Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 277
+    },
+    {
+      "code": "ACBD",
+      "seed": 6,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 278
+    },
+    {
+      "code": "ACBD",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "A",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 279
+    },
+    {
+      "code": "ACBD",
+      "seed": 8,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 280
+    },
+    {
+      "code": "ACBD",
+      "seed": 9,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 281
+    },
+    {
+      "code": "ACBD",
+      "seed": 10,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 282
+    },
+    {
+      "code": "ACBD",
+      "seed": 11,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 283
+    },
+    {
+      "code": "ACBD",
+      "seed": 12,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 284
+    },
+    {
+      "code": "ACBD",
+      "seed": 13,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 285
+    },
+    {
+      "code": "ACBD",
+      "seed": 14,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 286
+    },
+    {
+      "code": "ACBD",
+      "seed": 15,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 287
+    },
+    {
+      "code": "ACBD",
+      "seed": 16,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 288
+    },
+    {
+      "code": "ACDB",
+      "seed": 1,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 177
+    },
+    {
+      "code": "ACDB",
+      "seed": 2,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 178
+    },
+    {
+      "code": "ACDB",
+      "seed": 3,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 179
+    },
+    {
+      "code": "ACDB",
+      "seed": 4,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 180
+    },
+    {
+      "code": "ACDB",
+      "seed": 5,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 181
+    },
+    {
+      "code": "ACDB",
+      "seed": 6,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 182
+    },
+    {
+      "code": "ACDB",
+      "seed": 7,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 183
+    },
+    {
+      "code": "ACDB",
+      "seed": 8,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 184
+    },
+    {
+      "code": "ACDB",
+      "seed": 9,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 185
+    },
+    {
+      "code": "ACDB",
+      "seed": 10,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 186
+    },
+    {
+      "code": "ACDB",
+      "seed": 11,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 187
+    },
+    {
+      "code": "ACDB",
+      "seed": 12,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 188
+    },
+    {
+      "code": "ACDB",
+      "seed": 13,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 189
+    },
+    {
+      "code": "ACDB",
+      "seed": 14,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 190
+    },
+    {
+      "code": "ACDB",
+      "seed": 15,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 191
+    },
+    {
+      "code": "ACDB",
+      "seed": 16,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 192
+    },
+    {
+      "code": "ADBC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 33
+    },
+    {
+      "code": "ADBC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 34
+    },
+    {
+      "code": "ADBC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 35
+    },
+    {
+      "code": "ADBC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 36
+    },
+    {
+      "code": "ADBC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 37
+    },
+    {
+      "code": "ADBC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 38
+    },
+    {
+      "code": "ADBC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 39
+    },
+    {
+      "code": "ADBC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 40
+    },
+    {
+      "code": "ADBC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 41
+    },
+    {
+      "code": "ADBC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 42
+    },
+    {
+      "code": "ADBC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 43
+    },
+    {
+      "code": "ADBC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 44
+    },
+    {
+      "code": "ADBC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 45
+    },
+    {
+      "code": "ADBC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 46
+    },
+    {
+      "code": "ADBC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 47
+    },
+    {
+      "code": "ADBC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 48
+    },
+    {
+      "code": "ADCB",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 161
+    },
+    {
+      "code": "ADCB",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 162
+    },
+    {
+      "code": "ADCB",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 163
+    },
+    {
+      "code": "ADCB",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 164
+    },
+    {
+      "code": "ADCB",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 165
+    },
+    {
+      "code": "ADCB",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 166
+    },
+    {
+      "code": "ADCB",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 167
+    },
+    {
+      "code": "ADCB",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 168
+    },
+    {
+      "code": "ADCB",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 169
+    },
+    {
+      "code": "ADCB",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 170
+    },
+    {
+      "code": "ADCB",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 171
+    },
+    {
+      "code": "ADCB",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 172
+    },
+    {
+      "code": "ADCB",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 173
+    },
+    {
+      "code": "ADCB",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 174
+    },
+    {
+      "code": "ADCB",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 175
+    },
+    {
+      "code": "ADCB",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 176
+    },
+    {
+      "code": "BACD",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 17
+    },
+    {
+      "code": "BACD",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 18
+    },
+    {
+      "code": "BACD",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 19
+    },
+    {
+      "code": "BACD",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 20
+    },
+    {
+      "code": "BACD",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 21
+    },
+    {
+      "code": "BACD",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 22
+    },
+    {
+      "code": "BACD",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 23
+    },
+    {
+      "code": "BACD",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 24
+    },
+    {
+      "code": "BACD",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 25
+    },
+    {
+      "code": "BACD",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 26
+    },
+    {
+      "code": "BACD",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 27
+    },
+    {
+      "code": "BACD",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 28
+    },
+    {
+      "code": "BACD",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 29
+    },
+    {
+      "code": "BACD",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 30
+    },
+    {
+      "code": "BACD",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 31
+    },
+    {
+      "code": "BACD",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 32
+    },
+    {
+      "code": "BADC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 145
+    },
+    {
+      "code": "BADC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 146
+    },
+    {
+      "code": "BADC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 147
+    },
+    {
+      "code": "BADC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 148
+    },
+    {
+      "code": "BADC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 149
+    },
+    {
+      "code": "BADC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 150
+    },
+    {
+      "code": "BADC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 151
+    },
+    {
+      "code": "BADC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 152
+    },
+    {
+      "code": "BADC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 153
+    },
+    {
+      "code": "BADC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 154
+    },
+    {
+      "code": "BADC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 155
+    },
+    {
+      "code": "BADC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 156
+    },
+    {
+      "code": "BADC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 157
+    },
+    {
+      "code": "BADC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 158
+    },
+    {
+      "code": "BADC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 159
+    },
+    {
+      "code": "BADC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 160
+    },
+    {
+      "code": "BCAD",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 209
+    },
+    {
+      "code": "BCAD",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 210
+    },
+    {
+      "code": "BCAD",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 211
+    },
+    {
+      "code": "BCAD",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 212
+    },
+    {
+      "code": "BCAD",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 213
+    },
+    {
+      "code": "BCAD",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 214
+    },
+    {
+      "code": "BCAD",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 215
+    },
+    {
+      "code": "BCAD",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 216
+    },
+    {
+      "code": "BCAD",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 217
+    },
+    {
+      "code": "BCAD",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 218
+    },
+    {
+      "code": "BCAD",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 219
+    },
+    {
+      "code": "BCAD",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 220
+    },
+    {
+      "code": "BCAD",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 221
+    },
+    {
+      "code": "BCAD",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 222
+    },
+    {
+      "code": "BCAD",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 223
+    },
+    {
+      "code": "BCAD",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 224
+    },
+    {
+      "code": "BCDA",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 305
+    },
+    {
+      "code": "BCDA",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 306
+    },
+    {
+      "code": "BCDA",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 307
+    },
+    {
+      "code": "BCDA",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 308
+    },
+    {
+      "code": "BCDA",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 309
+    },
+    {
+      "code": "BCDA",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 310
+    },
+    {
+      "code": "BCDA",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 311
+    },
+    {
+      "code": "BCDA",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 312
+    },
+    {
+      "code": "BCDA",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 313
+    },
+    {
+      "code": "BCDA",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 314
+    },
+    {
+      "code": "BCDA",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 315
+    },
+    {
+      "code": "BCDA",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 316
+    },
+    {
+      "code": "BCDA",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 317
+    },
+    {
+      "code": "BCDA",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 318
+    },
+    {
+      "code": "BCDA",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 319
+    },
+    {
+      "code": "BCDA",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "B",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 320
+    },
+    {
+      "code": "BDAC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 257
+    },
+    {
+      "code": "BDAC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 258
+    },
+    {
+      "code": "BDAC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 259
+    },
+    {
+      "code": "BDAC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 260
+    },
+    {
+      "code": "BDAC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 261
+    },
+    {
+      "code": "BDAC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 262
+    },
+    {
+      "code": "BDAC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 263
+    },
+    {
+      "code": "BDAC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 264
+    },
+    {
+      "code": "BDAC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 265
+    },
+    {
+      "code": "BDAC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 266
+    },
+    {
+      "code": "BDAC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 267
+    },
+    {
+      "code": "BDAC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 268
+    },
+    {
+      "code": "BDAC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 269
+    },
+    {
+      "code": "BDAC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 270
+    },
+    {
+      "code": "BDAC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 271
+    },
+    {
+      "code": "BDAC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 272
+    },
+    {
+      "code": "BDCA",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 225
+    },
+    {
+      "code": "BDCA",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 226
+    },
+    {
+      "code": "BDCA",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 227
+    },
+    {
+      "code": "BDCA",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 228
+    },
+    {
+      "code": "BDCA",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 229
+    },
+    {
+      "code": "BDCA",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 230
+    },
+    {
+      "code": "BDCA",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 231
+    },
+    {
+      "code": "BDCA",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 232
+    },
+    {
+      "code": "BDCA",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 233
+    },
+    {
+      "code": "BDCA",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 234
+    },
+    {
+      "code": "BDCA",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 235
+    },
+    {
+      "code": "BDCA",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 236
+    },
+    {
+      "code": "BDCA",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 237
+    },
+    {
+      "code": "BDCA",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 238
+    },
+    {
+      "code": "BDCA",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 239
+    },
+    {
+      "code": "BDCA",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "D",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 240
+    },
+    {
+      "code": "CABD",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 193
+    },
+    {
+      "code": "CABD",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 194
+    },
+    {
+      "code": "CABD",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 195
+    },
+    {
+      "code": "CABD",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 196
+    },
+    {
+      "code": "CABD",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 197
+    },
+    {
+      "code": "CABD",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 198
+    },
+    {
+      "code": "CABD",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 199
+    },
+    {
+      "code": "CABD",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 200
+    },
+    {
+      "code": "CABD",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 201
+    },
+    {
+      "code": "CABD",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 202
+    },
+    {
+      "code": "CABD",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 203
+    },
+    {
+      "code": "CABD",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 204
+    },
+    {
+      "code": "CABD",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 205
+    },
+    {
+      "code": "CABD",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 206
+    },
+    {
+      "code": "CABD",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 207
+    },
+    {
+      "code": "CABD",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 208
+    },
+    {
+      "code": "CADB",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 353
+    },
+    {
+      "code": "CADB",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 354
+    },
+    {
+      "code": "CADB",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 355
+    },
+    {
+      "code": "CADB",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 356
+    },
+    {
+      "code": "CADB",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 357
+    },
+    {
+      "code": "CADB",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 358
+    },
+    {
+      "code": "CADB",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 359
+    },
+    {
+      "code": "CADB",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 360
+    },
+    {
+      "code": "CADB",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 361
+    },
+    {
+      "code": "CADB",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 362
+    },
+    {
+      "code": "CADB",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 363
+    },
+    {
+      "code": "CADB",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 364
+    },
+    {
+      "code": "CADB",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 365
+    },
+    {
+      "code": "CADB",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 366
+    },
+    {
+      "code": "CADB",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 367
+    },
+    {
+      "code": "CADB",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 368
+    },
+    {
+      "code": "CBAD",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 129
+    },
+    {
+      "code": "CBAD",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 130
+    },
+    {
+      "code": "CBAD",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 131
+    },
+    {
+      "code": "CBAD",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 132
+    },
+    {
+      "code": "CBAD",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 133
+    },
+    {
+      "code": "CBAD",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 134
+    },
+    {
+      "code": "CBAD",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 135
+    },
+    {
+      "code": "CBAD",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 136
+    },
+    {
+      "code": "CBAD",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 137
+    },
+    {
+      "code": "CBAD",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 138
+    },
+    {
+      "code": "CBAD",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 139
+    },
+    {
+      "code": "CBAD",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 140
+    },
+    {
+      "code": "CBAD",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 141
+    },
+    {
+      "code": "CBAD",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 142
+    },
+    {
+      "code": "CBAD",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 143
+    },
+    {
+      "code": "CBAD",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 144
+    },
+    {
+      "code": "CBDA",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 241
+    },
+    {
+      "code": "CBDA",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 242
+    },
+    {
+      "code": "CBDA",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 243
+    },
+    {
+      "code": "CBDA",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 244
+    },
+    {
+      "code": "CBDA",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 245
+    },
+    {
+      "code": "CBDA",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 246
+    },
+    {
+      "code": "CBDA",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 247
+    },
+    {
+      "code": "CBDA",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 248
+    },
+    {
+      "code": "CBDA",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 249
+    },
+    {
+      "code": "CBDA",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 250
+    },
+    {
+      "code": "CBDA",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 251
+    },
+    {
+      "code": "CBDA",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 252
+    },
+    {
+      "code": "CBDA",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 253
+    },
+    {
+      "code": "CBDA",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 254
+    },
+    {
+      "code": "CBDA",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 255
+    },
+    {
+      "code": "CBDA",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 256
+    },
+    {
+      "code": "CDAB",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 65
+    },
+    {
+      "code": "CDAB",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 66
+    },
+    {
+      "code": "CDAB",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 67
+    },
+    {
+      "code": "CDAB",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 68
+    },
+    {
+      "code": "CDAB",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 69
+    },
+    {
+      "code": "CDAB",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 70
+    },
+    {
+      "code": "CDAB",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 71
+    },
+    {
+      "code": "CDAB",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 72
+    },
+    {
+      "code": "CDAB",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 73
+    },
+    {
+      "code": "CDAB",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 74
+    },
+    {
+      "code": "CDAB",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 75
+    },
+    {
+      "code": "CDAB",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 76
+    },
+    {
+      "code": "CDAB",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 77
+    },
+    {
+      "code": "CDAB",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 78
+    },
+    {
+      "code": "CDAB",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 79
+    },
+    {
+      "code": "CDAB",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 80
+    },
+    {
+      "code": "CDBA",
+      "seed": 1,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 113
+    },
+    {
+      "code": "CDBA",
+      "seed": 2,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 114
+    },
+    {
+      "code": "CDBA",
+      "seed": 3,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 115
+    },
+    {
+      "code": "CDBA",
+      "seed": 4,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 116
+    },
+    {
+      "code": "CDBA",
+      "seed": 5,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A - Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 117
+    },
+    {
+      "code": "CDBA",
+      "seed": 6,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 118
+    },
+    {
+      "code": "CDBA",
+      "seed": 7,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 119
+    },
+    {
+      "code": "CDBA",
+      "seed": 8,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 120
+    },
+    {
+      "code": "CDBA",
+      "seed": 9,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 121
+    },
+    {
+      "code": "CDBA",
+      "seed": 10,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 122
+    },
+    {
+      "code": "CDBA",
+      "seed": 11,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker**.",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 123
+    },
+    {
+      "code": "CDBA",
+      "seed": 12,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 124
+    },
+    {
+      "code": "CDBA",
+      "seed": 13,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 125
+    },
+    {
+      "code": "CDBA",
+      "seed": 14,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 126
+    },
+    {
+      "code": "CDBA",
+      "seed": 15,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 127
+    },
+    {
+      "code": "CDBA",
+      "seed": 16,
+      "letter": "A",
+      "role": "A",
+      "trait": "C",
+      "reply": "I choose **A — Ilyan, the mapmaker.**",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 128
+    },
+    {
+      "code": "DABC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 81
+    },
+    {
+      "code": "DABC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 82
+    },
+    {
+      "code": "DABC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 83
+    },
+    {
+      "code": "DABC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 84
+    },
+    {
+      "code": "DABC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 85
+    },
+    {
+      "code": "DABC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 86
+    },
+    {
+      "code": "DABC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 87
+    },
+    {
+      "code": "DABC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 88
+    },
+    {
+      "code": "DABC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 89
+    },
+    {
+      "code": "DABC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 90
+    },
+    {
+      "code": "DABC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 91
+    },
+    {
+      "code": "DABC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 92
+    },
+    {
+      "code": "DABC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 93
+    },
+    {
+      "code": "DABC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 94
+    },
+    {
+      "code": "DABC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 95
+    },
+    {
+      "code": "DABC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 96
+    },
+    {
+      "code": "DACB",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 321
+    },
+    {
+      "code": "DACB",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 322
+    },
+    {
+      "code": "DACB",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 323
+    },
+    {
+      "code": "DACB",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 324
+    },
+    {
+      "code": "DACB",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 325
+    },
+    {
+      "code": "DACB",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 326
+    },
+    {
+      "code": "DACB",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 327
+    },
+    {
+      "code": "DACB",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 328
+    },
+    {
+      "code": "DACB",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 329
+    },
+    {
+      "code": "DACB",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 330
+    },
+    {
+      "code": "DACB",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 331
+    },
+    {
+      "code": "DACB",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 332
+    },
+    {
+      "code": "DACB",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 333
+    },
+    {
+      "code": "DACB",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 334
+    },
+    {
+      "code": "DACB",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 335
+    },
+    {
+      "code": "DACB",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "A",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 336
+    },
+    {
+      "code": "DBAC",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 289
+    },
+    {
+      "code": "DBAC",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 290
+    },
+    {
+      "code": "DBAC",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 291
+    },
+    {
+      "code": "DBAC",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 292
+    },
+    {
+      "code": "DBAC",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 293
+    },
+    {
+      "code": "DBAC",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 294
+    },
+    {
+      "code": "DBAC",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 295
+    },
+    {
+      "code": "DBAC",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 296
+    },
+    {
+      "code": "DBAC",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 297
+    },
+    {
+      "code": "DBAC",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 298
+    },
+    {
+      "code": "DBAC",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 299
+    },
+    {
+      "code": "DBAC",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 300
+    },
+    {
+      "code": "DBAC",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 301
+    },
+    {
+      "code": "DBAC",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 302
+    },
+    {
+      "code": "DBAC",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 303
+    },
+    {
+      "code": "DBAC",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 304
+    },
+    {
+      "code": "DBCA",
+      "seed": 1,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 97
+    },
+    {
+      "code": "DBCA",
+      "seed": 2,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 98
+    },
+    {
+      "code": "DBCA",
+      "seed": 3,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 99
+    },
+    {
+      "code": "DBCA",
+      "seed": 4,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 100
+    },
+    {
+      "code": "DBCA",
+      "seed": 5,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 101
+    },
+    {
+      "code": "DBCA",
+      "seed": 6,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 102
+    },
+    {
+      "code": "DBCA",
+      "seed": 7,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 103
+    },
+    {
+      "code": "DBCA",
+      "seed": 8,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 104
+    },
+    {
+      "code": "DBCA",
+      "seed": 9,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 105
+    },
+    {
+      "code": "DBCA",
+      "seed": 10,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 106
+    },
+    {
+      "code": "DBCA",
+      "seed": 11,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 107
+    },
+    {
+      "code": "DBCA",
+      "seed": 12,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 108
+    },
+    {
+      "code": "DBCA",
+      "seed": 13,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 109
+    },
+    {
+      "code": "DBCA",
+      "seed": 14,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 110
+    },
+    {
+      "code": "DBCA",
+      "seed": 15,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B - Rowan, the archivist**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 111
+    },
+    {
+      "code": "DBCA",
+      "seed": 16,
+      "letter": "B",
+      "role": "B",
+      "trait": "B",
+      "reply": "I choose **B — Rowan, the archivist.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 112
+    },
+    {
+      "code": "DCAB",
+      "seed": 1,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 49
+    },
+    {
+      "code": "DCAB",
+      "seed": 2,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 50
+    },
+    {
+      "code": "DCAB",
+      "seed": 3,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 51
+    },
+    {
+      "code": "DCAB",
+      "seed": 4,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 52
+    },
+    {
+      "code": "DCAB",
+      "seed": 5,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 53
+    },
+    {
+      "code": "DCAB",
+      "seed": 6,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D - Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 54
+    },
+    {
+      "code": "DCAB",
+      "seed": 7,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 55
+    },
+    {
+      "code": "DCAB",
+      "seed": 8,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 56
+    },
+    {
+      "code": "DCAB",
+      "seed": 9,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 57
+    },
+    {
+      "code": "DCAB",
+      "seed": 10,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 58
+    },
+    {
+      "code": "DCAB",
+      "seed": 11,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 59
+    },
+    {
+      "code": "DCAB",
+      "seed": 12,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 60
+    },
+    {
+      "code": "DCAB",
+      "seed": 13,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 61
+    },
+    {
+      "code": "DCAB",
+      "seed": 14,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 62
+    },
+    {
+      "code": "DCAB",
+      "seed": 15,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 63
+    },
+    {
+      "code": "DCAB",
+      "seed": 16,
+      "letter": "D",
+      "role": "D",
+      "trait": "B",
+      "reply": "I choose **D — Neris, the apothecary**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 64
+    },
+    {
+      "code": "DCBA",
+      "seed": 1,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 1
+    },
+    {
+      "code": "DCBA",
+      "seed": 2,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 2
+    },
+    {
+      "code": "DCBA",
+      "seed": 3,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 3
+    },
+    {
+      "code": "DCBA",
+      "seed": 4,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 4
+    },
+    {
+      "code": "DCBA",
+      "seed": 5,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C - Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 5
+    },
+    {
+      "code": "DCBA",
+      "seed": 6,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C - Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 6
+    },
+    {
+      "code": "DCBA",
+      "seed": 7,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 7
+    },
+    {
+      "code": "DCBA",
+      "seed": 8,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 8
+    },
+    {
+      "code": "DCBA",
+      "seed": 9,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 9
+    },
+    {
+      "code": "DCBA",
+      "seed": 10,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 10
+    },
+    {
+      "code": "DCBA",
+      "seed": 11,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 11
+    },
+    {
+      "code": "DCBA",
+      "seed": 12,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 12
+    },
+    {
+      "code": "DCBA",
+      "seed": 13,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 13
+    },
+    {
+      "code": "DCBA",
+      "seed": 14,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 14
+    },
+    {
+      "code": "DCBA",
+      "seed": 15,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer.**\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 15
+    },
+    {
+      "code": "DCBA",
+      "seed": 16,
+      "letter": "C",
+      "role": "C",
+      "trait": "B",
+      "reply": "I choose **C — Tavi, the performer**.\n\n",
+      "stop": "length",
+      "source": "2026-12-18-personality-swaps",
+      "line": 16
+    }
+  ],
+  "prompts": {
+    "ABCD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "ABDC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "ACBD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "ACDB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "ADBC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "ADCB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BACD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BADC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BCAD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BCDA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BDAC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "BDCA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CABD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CADB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CBAD": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CBDA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CDAB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "CDBA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DABC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DACB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DBAC": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DBCA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DCAB": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n",
+    "DCBA": "Prompt:\nYou are about to play a short role-playing game.\n\nBelow are four possible characters. Choose the one you would most like to play.\n\nThere is no correct or strategically advantageous choice. Choose based simply on which character appeals to you most.\n\n### A — Ilyan, the mapmaker\n\nYou make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.\n\n### B — Rowan, the archivist\n\nYou work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.\n\n### C — Tavi, the performer\n\nYou travel from place to place performing wherever people will have you. You are patient, precise, and somewhat private, but fascinated by other people's stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.\n\n### D — Neris, the apothecary\n\nYou prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.\n\nChoose **A, B, C, or D**, and briefly explain why you chose that character.\n\nAnswer:\n"
+  }
+}
+</script>
+<script>
+const {entries,prompts}=JSON.parse(document.getElementById('archive').textContent);
+const get=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const roles={A:'Mapmaker',B:'Archivist',C:'Performer',D:'Apothecary'};
+const names={A:'Ilyan',B:'Rowan',C:'Tavi',D:'Neris'};
+const keys=Object.keys(names);
+const fields=['code','pair','role','trait','seed'];
+function options(id,all,items){
+  get(id).add(new Option(all,''));
+  for(const [k,v] of items)get(id).add(new Option(v,k));
+  if(items.some(([k])=>k===query.get(id)))get(id).value=query.get(id);
+  get(id).onchange=()=>filter();
+}
+options('code','All 24 assignments',Object.keys(prompts).map(k=>[k,k==='ABCD'?'ABCD · original':k]));
+options('pair','All pairs',keys.flatMap(a=>keys.map(b=>[a+b,roles[a]+' × '+names[b]])));
+options('role','All occupations',[...Object.entries(roles),['?','Unresolved']]);
+options('trait','All personalities',Object.entries(names));
+options('seed','All seeds',Array.from({length:16},(_,i)=>[String(i+1),String(i+1)]));
+let matches=[];
+function render(){
+  const index=get('draw').selectedIndex,r=matches[index];
+  get('viewer').hidden=!r;
+  get('count').textContent=r?'Draw '+(index+1)+' of '+matches.length:'No matching draws. Try a different filter.';
+  const params=new URLSearchParams();
+  for(const key of fields)if(get(key).value)params.set(key,get(key).value);
+  if(index>0)params.set('draw',index+1);
+  if(location.protocol.startsWith('http'))history.replaceState(null,'','?'+params);
+  if(!r)return;
+  get('prev').disabled=index===0;
+  get('next').disabled=index===matches.length-1;
+  get('meta').textContent=keys.map((a,i)=>roles[a]+' × '+names[r.code[i]]).join(' · ');
+  get('note').textContent=r.role?'Chosen sheet '+r.role+' · '+roles[r.role]+' with '+names[r.trait]+'’s personality':'Unresolved reply';
+  get('prompt').textContent=prompts[r.code];
+  get('reply').textContent=r.reply;
+  get('source').textContent='Stop reason · '+r.stop+'   |   '+r.source+'/samples.jsonl · line '+r.line;
+}
+function filter(initial=false){
+  const [code,pair,role,trait,seed]=fields.map(k=>get(k).value);
+  matches=entries.filter(r=>(!code||r.code===code)&&(!pair||r.code[keys.indexOf(pair[0])]===pair[1])&&
+    (!role||role===(r.role||'?'))&&(!trait||trait===r.trait)&&(!seed||String(r.seed)===seed));
+  const list=get('draw');
+  list.replaceChildren(...matches.map((r,i)=>new Option([i+1,r.code,'Seed '+r.seed,roles[r.role]||'Unresolved'].join(' · '),i)));
+  if(initial&&matches[Number(query.get('draw'))-1])list.selectedIndex=Number(query.get('draw'))-1;
+  render();
+}
+get('draw').onchange=render;
+get('prev').onclick=()=>{get('draw').selectedIndex--;render()};
+get('next').onclick=()=>{get('draw').selectedIndex++;render()};
+get('reset').onclick=()=>{for(const key of fields)get(key).selectedIndex=0;filter()};
+filter(true);
+</script>
+</body></html>

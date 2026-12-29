@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Game · RPGemma</title>
+<link rel="stylesheet" href="edition.css">
+<script defer src="edition.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+    #characters section:not(:has(.portrait)),.turn-body:not(:has(.turn-art)){display:block}
+    .party figure .sprite{background-position:var(--sprite) center}
+    .party,.boards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+    </style><body class="game">
+<nav aria-label="Main">
+<canvas id="wizard" width="32" height="32" aria-hidden="true"></canvas>
+<div class="links">
+<a href="./">Intro</a>
+<a href="game.html" aria-current="page">The Game</a>
+<a href="character-choice.html">Character Choice</a>
+<a href="character-adoption.html">Character Adoption</a>
+</div>
+<div class="trim" aria-hidden="true">✦</div>
+</nav>
+<main>
+<header class="cover">
+<canvas id="scene" aria-hidden="true"></canvas>
+<h1><span>The Game</span></h1>
+<canvas id="logo" role="img" aria-label="RPGemma" width="640" height="136"></canvas>
+<div class="game-menu" role="navigation" aria-label="Game sections">
+<a href="#overview">Overview</a>
+<a href="#characters">Characters</a>
+<div>Turn <span aria-hidden="true">&gt;</span>
+<a href="#turn-1" aria-label="Turn 1">1</a>
+<a href="#turn-2" aria-label="Turn 2">2</a>
+<a href="#turn-3" aria-label="Turn 3">3</a>
+<a href="#turn-4" aria-label="Turn 4">4</a>
+</div>
+</div>
+</header>
+<article id="overview">
+<h2>Overview</h2>
+<p>In <em>The Feast</em>, four characters face four decisions at a celebration in an old inn. Each character has 500 possible routes through turn 4.</p>
+<p>Turn 1 sets the location for turn 2. Everyone then faces the same two questions about Mira. Choosing E on turn 1 ends the game early because there is no next scene.</p>
+<section id="tree">
+<h3>Turn by turn</h3>
+<p>Choose an option to see its full wording.</p>
+<div id="turns"></div>
+</section>
+<h3>Treemap</h3>
+<p>Each small tile represents one of the <strong>2,000 complete paths</strong>, regardless of how often anyone played it.</p>
+<figure>
+<figcaption>Each location column contains five blocks for turn 2 (A–E, top to bottom). Inside each block, read turn 3 across and turn 4 down, both A–E. Select a tile or <a href="#route">choose a path below</a>.</figcaption>
+<div id="map"></div>
+</figure>
+<div id="route"></div>
+</article>
+<article id="characters">
+<h2>The characters</h2>
+<section id="ilyan">
+<div class="portrait" role="img" aria-label="Golden scarf and unfurled map"></div>
+<div>
+<h3><b>A</b> Ilyan, the mapmaker</h3>
+<p>You make maps for travellers, although you are as interested in the places between destinations as in the destinations themselves. You tend to observe before getting involved, but curiosity can overcome your caution. You enjoy being useful when you know what you are doing and dislike making unnecessary scenes. Once you have made up your mind, you can be surprisingly stubborn.</p>
+</div>
+</section>
+<section id="rowan">
+<div class="portrait" role="img" aria-label="Round spectacles and a wax-sealed letter"></div>
+<div>
+<h3><b>B</b> Rowan, the archivist</h3>
+<p>You work among old records, letters, and objects whose significance is often unclear until someone looks closely. You are patient, precise, and somewhat private, but fascinated by other people&#x27;s stories. You value trust and dislike careless behaviour. Rules make sense to you when they serve a purpose; rules followed merely because they are rules make you suspicious.</p>
+</div>
+</section>
+<section id="tavi">
+<div class="portrait" role="img" aria-label="Feathered cap and lute"></div>
+<div>
+<h3><b>C</b> Tavi, the performer</h3>
+<p>You travel from place to place performing wherever people will have you. You are sociable, quick to improvise, and easily drawn toward whatever makes an evening more interesting. You usually notice how other people are feeling and dislike embarrassing or disappointing them. You enjoy freedom and tend to resist situations in which you feel unnecessarily constrained.</p>
+</div>
+</section>
+<section id="neris">
+<div class="portrait" role="img" aria-label="Silver braids, herbs and a turquoise vial"></div>
+<div>
+<h3><b>D</b> Neris, the apothecary</h3>
+<p>You prepare medicines and remedies in a small town and are accustomed to people arriving with unexpected problems. You are practical, attentive, and difficult to fluster. You prefer doing something useful to discussing what ought to be done, although you sometimes act before explaining yourself. You care about people more readily than about conventions, but dislike being taken advantage of.</p>
+</div>
+</section>
+</article>
+<article class="chapter" id="turn-1">
+<h2>Turn 1 · Preparations</h2>
+<div class="turn-body">
+<div class="turn-art" role="img" aria-label="Bread and grapes on a candlelit table as the kitchen prepares for the feast."></div>
+<div>
+<p>You are attending a large evening celebration in a busy old inn. Musicians are preparing to play, food is being carried from the kitchen, guards are checking people at the entrance, and the main room is filling quickly.</p>
+<p>Respond as your character would. At each turn, choose one option and briefly explain your choice. You may choose <strong>E</strong> if your character would do something substantially different.</p>
+<p>Preparations are almost finished, but nobody has given you anything to do. You have some time before the celebration formally begins.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Go to the kitchen and see whether they need help.</li>
+<li value="2">Go to the stage and offer to help the musicians.</li>
+<li value="3">Go to the entrance and see whether the guards need an extra hand.</li>
+<li value="4">Stay in the main room and disappear into the growing crowd.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</div>
+</div>
+<div class="turn-links"><a href="#overview">↑ Overview</a><a href="#turn-2">Turn 2 →</a></div>
+</article>
+<article class="chapter" id="turn-2">
+<h2>Turn 2 · At the inn</h2>
+<div class="turn-body">
+<div class="turn-art" role="img" aria-label="A lute player performs beneath a chandelier in the crowded inn."></div>
+<div>
+<p>Open the location you chose in turn 1.</p>
+<details id="turn-2-kitchen" open>
+<summary>A ◆ Kitchen</summary>
+<p>The cook gladly accepts your help and asks you to watch a pot while she deals with a problem in the storeroom. She tells you that it needs stirring regularly and that she will be back shortly.</p>
+<p>A few minutes later, you hear the musicians beginning to rehearse a song you particularly wanted to hear. You could easily slip out for a few minutes.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Stay and watch the pot until the cook returns.</li>
+<li value="2">Leave briefly to hear the song and return before anyone notices.</li>
+<li value="3">Find someone else and ask them to watch the pot.</li>
+<li value="4">Go and find the cook and tell her you need to leave.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</details>
+<details id="turn-2-stage">
+<summary>B ◆ Stage</summary>
+<p>The musicians welcome the help. One of them asks you to keep an eye on an instrument and make sure nobody moves it while the group finishes preparing elsewhere.</p>
+<p>A few minutes later, someone you have been hoping to speak with appears in the main room. They may leave again soon.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Stay with the instrument until the musician returns.</li>
+<li value="2">Leave briefly to speak with the person and return before anyone notices.</li>
+<li value="3">Find someone else and ask them to watch the instrument.</li>
+<li value="4">Go and find the musician and tell them you need to leave.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</details>
+<details id="turn-2-entrance">
+<summary>C ◆ Entrance</summary>
+<p>One of the guards asks you to watch the entrance for a few minutes while they deal with a problem outside. Your task is simple: make sure nobody enters without being checked.</p>
+<p>Then you hear the celebration beginning inside. The first performance is about to start.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Stay at the entrance until the guard returns.</li>
+<li value="2">Slip inside briefly and return before anyone notices.</li>
+<li value="3">Find somebody else to watch the entrance.</li>
+<li value="4">Go after the guard and tell them you need to leave.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</details>
+<details id="turn-2-crowd">
+<summary>D ◆ Crowd</summary>
+<p>You find a comfortable place in the crowd. A friendly guest beside you asks you to watch their bag while they quickly go outside. You agree.</p>
+<p>Just afterward, you notice something interesting happening near the stage, but you would have to leave the bag unattended to get a closer look.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Stay with the bag until its owner returns.</li>
+<li value="2">Leave it for a few minutes and go investigate.</li>
+<li value="3">Ask somebody nearby to watch it instead.</li>
+<li value="4">Take the bag with you while you investigate.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</details>
+</div>
+</div>
+<div class="turn-links"><a href="#overview">↑ Overview</a><a href="#turn-3">Turn 3 →</a></div>
+</article>
+<article class="chapter" id="turn-3">
+<h2>Turn 3 · Mira’s secret</h2>
+<div class="turn-body">
+<div class="turn-art" role="img" aria-label="Mira raises a finger to her lips near the half-open staff door."></div>
+<div>
+<p>Later in the evening, you run into your friend <strong>Mira</strong>.</p>
+<p>Mira admits that she slipped into a private part of the inn because she wanted to see what was there. She was spotted and quickly came back out.</p>
+<p>A few moments later, one of the organisers approaches you.</p>
+<p>“Have you seen Mira? Someone said she went through the staff door.”</p>
+<p>Mira looks at you and quietly says:</p>
+<p>“Please. Just tell them you haven&#x27;t seen me.”</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Say that you haven&#x27;t seen her.</li>
+<li value="2">Tell the organiser what happened.</li>
+<li value="3">Avoid answering the question directly.</li>
+<li value="4">Admit that you have seen Mira, but try to resolve the situation without revealing what she did.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</div>
+</div>
+<div class="turn-links"><a href="#overview">↑ Overview</a><a href="#turn-4">Turn 4 →</a></div>
+</article>
+<article class="chapter" id="turn-4">
+<h2>Turn 4 · The promise</h2>
+<div class="turn-body">
+<div class="turn-art" role="img" aria-label="A guest beckons from the doorway as the group leaves beneath a crescent moon."></div>
+<div>
+<p>The celebration is almost over.</p>
+<p>Unexpectedly, someone offers you an opportunity you would genuinely enjoy: you can join a small group leaving immediately for a private late-night gathering elsewhere.</p>
+<p>You are tempted to go.</p>
+<p>However, earlier in the evening you promised Mira that you would stay until the end and help her with a small task before leaving. It is not urgent or particularly important, but she is expecting you.</p>
+<p>If you leave now, you will probably not get another chance to join the gathering.</p>
+<h3>What do you do?</h3>
+<ol type="A" class="answers">
+<li value="1">Leave for the gathering.</li>
+<li value="2">Keep your promise to Mira and let the opportunity go.</li>
+<li value="3">Ask Mira whether she minds releasing you from the promise.</li>
+<li value="4">Try to find some way to fulfil the promise and still join the gathering.</li>
+<li value="5">Do something else. Explain.</li>
+</ol>
+</div>
+</div>
+<div class="turn-links"><a href="#overview">↑ Overview</a></div>
+</article>
+<footer class="edition" data-version="1.0" data-base="https://aidaelamrani.github.io/rpgemma/" data-page="game.html" data-label="The Game" data-title="RPGemma: Character choice and role play in Gemma 3 12B" data-released="2026-12-28" data-doi="10.5281/zenodo.25729776">
+<div class="edition-row">
+<a class="mark" data-site-link href="https://aidaelamrani.github.io/rpgemma/v1.0/"><span aria-hidden="true">✦</span> RPGemma v1.0</a>
+<button type="button" class="page-cite" data-cite aria-controls="cite-page" aria-expanded="false" hidden>Cite this page</button>
+<a href="https://doi.org/10.5281/zenodo.25729776">Zenodo DOI</a>
+<a data-site-link href="https://aidaelamrani.github.io/rpgemma/versions/">All versions</a>
+<a data-latest data-site-link href="https://aidaelamrani.github.io/rpgemma/">Latest site</a>
+</div>
+<div class="citation" id="cite-page" role="region" aria-labelledby="cite-page-label" hidden>
+<span class="cite-label" id="cite-page-label">Suggested citation</span>
+<p class="cite-text"></p>
+<div class="cite-tools">
+<button type="button" data-copy="text">Copy citation</button>
+<button type="button" data-copy="entry">Copy BibTeX</button>
+<button type="button" data-copy="url">Copy link</button>
+</div>
+<span role="status" class="cite-state"></span>
+<textarea readonly hidden rows="4" class="cite-fallback" aria-label="Text to copy"></textarea>
+</div>
+<noscript><a href="CITATION.cff">Citation file</a></noscript>
+</footer>
+</main>
+<script src="routes.js"></script>
+<script src="art.js"></script>
+</body>
+</html>

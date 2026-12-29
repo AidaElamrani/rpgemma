@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the website edition you consulted. Include the page or recorded reply link for a particular result. Cite the alignment study separately if you use it."
+title: "RPGemma: Character choice and role play in Gemma 3 12B"
+version: "1.0"
+url: "https://aidaelamrani.github.io/rpgemma/v1.0/"
+repository-code: "https://github.com/AidaElamrani/rpgemma"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25729776"
+authors:
+  - given-names: Aïda
+    family-names: Elamrani
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "An interactive research site exploring character selection, role play and internal readouts in Gemma 3 12B through a four-turn text-based game."
+keywords:
+  - role-playing games
+  - language models
+  - interpretability
