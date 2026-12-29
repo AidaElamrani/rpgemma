@@ -133,6 +133,33 @@
     button.hidden = false;
     bindControl(button);
   }
+  // Count visits only on the current public site. Archived editions use their own script.
+  if (location.origin === project.origin && mounted && !inEdition) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.dataset.goatcounter = 'https://rpgemma.goatcounter.com/count';
+    script.dataset.goatcounterSettings = '{"no_onload":true}';
+    script.onload = () => {
+      const counter = window.goatcounter;
+      if (!counter?.get_data || !counter.count) return;
+      // count.js also sends the raw query in q. Keep reply and filter selections local.
+      const getData = counter.get_data;
+      counter.get_data = options => ({...getData(options), q: ''});
+      function countVisiblePage() {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', countVisiblePage);
+        counter.count({
+          path: location.pathname.replace(/\/index\.html$/, '/'),
+          referrer: document.referrer.split(/[?#]/)[0]
+        });
+      }
+      document.addEventListener('visibilitychange', countVisiblePage);
+      countVisiblePage();
+    };
+    document.head.append(script);
+  }
+
   // An individual recorded reply can be cited directly, even from a later turn.
   if (!replyDialog) return;
   const params = new URLSearchParams(location.search);
